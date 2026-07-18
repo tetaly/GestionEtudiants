@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GestionEtudiants.Models"
+             x:Class="GestionEtudiants.ListeEtudiantsPage"
+             Title="Liste des étudiants" BackgroundColor="#F6F7FB">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="18,20,18,0" RowSpacing="14">
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Tous les étudiants" TextColor="#182135" FontSize="23" FontAttributes="Bold" />
+                <Label x:Name="SummaryLabel" Text="0 étudiant • Touchez une fiche pour la modifier" TextColor="#64748B" FontSize="12" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="＋ Ajouter" Clicked="OnAddClicked" BackgroundColor="#4F46E5"
+                    TextColor="White" FontAttributes="Bold" CornerRadius="12" Padding="16,0" />
+        </Grid>
+
+        <Border Grid.Row="1" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 16" Shadow="0 5 18 #100F172A">
+            <SearchBar x:Name="SearchBox" Placeholder="Rechercher par nom ou matricule..."
+                       TextColor="#172033" PlaceholderColor="#8B95A7" BackgroundColor="Transparent"
+                       TextChanged="OnSearchChanged" />
+        </Border>
+
+        <Border Grid.Row="2" Padding="12" BackgroundColor="#EEF2FF" StrokeThickness="0" StrokeShape="RoundRectangle 16">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="9" RowSpacing="8">
+                <VerticalStackLayout Spacing="1">
+                    <Label Text="Convocation groupée" TextColor="#312E81" FontSize="13" FontAttributes="Bold" />
+                    <Label Text="Cochez les étudiants concernés" TextColor="#6366F1" FontSize="10" />
+                </VerticalStackLayout>
+                <DatePicker x:Name="ConvocationDate" Grid.Column="1" TextColor="#111827" BackgroundColor="White" />
+                <Button Grid.Row="1" Grid.ColumnSpan="2" Text="Convoquer par e-mail" Clicked="OnInviteClicked"
+                        BackgroundColor="#4F46E5" TextColor="White" HeightRequest="46" MinimumHeightRequest="46" />
+            </Grid>
+        </Border>
+
+        <CollectionView x:Name="StudentsList" Grid.Row="3" SelectionMode="Single" VerticalScrollBarVisibility="Never"
+                        SelectionChanged="OnStudentSelected">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Margin="20,80" Spacing="9" HorizontalOptions="Center">
+                    <Border HeightRequest="68" WidthRequest="68" BackgroundColor="#EEF2FF" StrokeThickness="0" StrokeShape="RoundRectangle 22"><Label Text="0" TextColor="#4F46E5" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+                    <Label Text="Aucun étudiant trouvé" TextColor="#182135" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="Ajoutez votre premier étudiant depuis le formulaire." TextColor="#8B95A7" FontSize="13" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Etudiant">
+                    <Border Margin="0,0,0,11" Padding="14" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 18" Shadow="0 4 14 #0D0F172A">
+                        <Grid ColumnDefinitions="Auto,58,*,Auto" ColumnSpacing="9">
+                            <CheckBox IsChecked="{Binding EstSelectionne}" Color="#4F46E5" VerticalOptions="Center" />
+                            <Border Grid.Column="1" HeightRequest="56" WidthRequest="56" BackgroundColor="#E8F0FF" StrokeThickness="0" StrokeShape="RoundRectangle 16">
+                                <Grid><Label Text="ET" TextColor="#4F46E5" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/><Image Source="{Binding Photo}" Aspect="AspectFill"/></Grid>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="2">
+                                <HorizontalStackLayout Spacing="5"><Label Text="{Binding Nom}" TextColor="#172033" FontSize="15" FontAttributes="Bold"/><Label Text="{Binding Prenom}" TextColor="#172033" FontSize="15"/></HorizontalStackLayout>
+                                <Label Text="{Binding Email}" TextColor="#64748B" FontSize="12" LineBreakMode="TailTruncation"/>
+                                <HorizontalStackLayout Spacing="8"><Label Text="{Binding Age, StringFormat='{0} ans'}" TextColor="#8B95A7" FontSize="11"/><Label Text="•" TextColor="#CBD5E1"/><Label Text="{Binding Sexe}" TextColor="#8B95A7" FontSize="11"/></HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" Spacing="7">
+                                <Border Padding="9,4" BackgroundColor="#EFF6FF" StrokeThickness="0" StrokeShape="RoundRectangle 10" HorizontalOptions="End">
+                                    <Label Text="{Binding Matricule, StringFormat='N° {0}'}" TextColor="#4F46E5" FontSize="12" FontAttributes="Bold"/>
+                                </Border>
+                                <Button Text="Supprimer" Clicked="OnDeleteClicked" BackgroundColor="#FEF2F2" TextColor="#DC2626"
+                                        FontSize="10" Padding="10,3" CornerRadius="9" HeightRequest="32" MinimumHeightRequest="32" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

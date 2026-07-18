@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GestionEtudiants.Models"
+             x:Class="GestionEtudiants.MainPage"
+             Title="Gestion des étudiants"
+             BackgroundColor="#F6F7FB">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#182135" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+        </Style>
+        <Style x:Key="FieldEntry" TargetType="Entry">
+            <Setter Property="TextColor" Value="#172033" />
+            <Setter Property="PlaceholderColor" Value="#8B95A7" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="Margin" Value="8,0" />
+        </Style>
+        <Style x:Key="FieldPicker" TargetType="Picker">
+            <Setter Property="TextColor" Value="#172033" />
+            <Setter Property="TitleColor" Value="#8B95A7" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="Margin" Value="8,0" />
+        </Style>
+        <Style x:Key="FieldBorder" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#F8FAFD" />
+            <Setter Property="Stroke" Value="#DDE3ED" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18,0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <Grid x:Name="ContentGrid" Padding="16" ColumnDefinitions="430,*" RowDefinitions="Auto" ColumnSpacing="18" RowSpacing="18">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup>
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="850" /></VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Narrow">
+                            <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="0" /></VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter TargetName="ContentGrid" Property="ColumnDefinitions" Value="*" />
+                                <Setter TargetName="ContentGrid" Property="RowDefinitions" Value="Auto,Auto" />
+                                <Setter TargetName="ListCard" Property="Grid.Column" Value="0" />
+                                <Setter TargetName="ListCard" Property="Grid.Row" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+
+                <!-- Formulaire -->
+                <Border x:Name="FormCard" Padding="20" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 24"
+                        Shadow="0 8 24 #140F172A">
+                    <VerticalStackLayout Spacing="14">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border BackgroundColor="#E8F0FF" StrokeThickness="0" StrokeShape="RoundRectangle 9" Padding="9,5">
+                <Label Text="FORMULAIRE" TextColor="#4F46E5" FontSize="11" FontAttributes="Bold" />
+                            </Border>
+                        </HorizontalStackLayout>
+                        <Label x:Name="FormTitle" Text="Nouvel étudiant" FontSize="21" FontAttributes="Bold" />
+                        <Label Text="Renseignez les informations personnelles" TextColor="#748096" FontSize="13" Margin="0,-9,0,2" />
+
+                        <Label Text="Nom" FontSize="12" FontAttributes="Bold" />
+                        <Border Style="{StaticResource FieldBorder}"><Entry x:Name="NomEntry" Style="{StaticResource FieldEntry}" Placeholder="Ex. LAMRANI" MaxLength="40" /></Border>
+
+                        <Label Text="Prénom" FontSize="12" FontAttributes="Bold" />
+                        <Border Style="{StaticResource FieldBorder}"><Entry x:Name="PrenomEntry" Style="{StaticResource FieldEntry}" Placeholder="Ex. Sara" MaxLength="40" /></Border>
+
+                        <Label Text="Adresse e-mail" FontSize="12" FontAttributes="Bold" />
+                        <Border Style="{StaticResource FieldBorder}"><Entry x:Name="EmailEntry" Style="{StaticResource FieldEntry}" Placeholder="nom@exemple.com" Keyboard="Email" /></Border>
+
+                        <Grid ColumnDefinitions="108,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Âge" FontSize="12" FontAttributes="Bold" />
+                                <Border Style="{StaticResource FieldBorder}"><Picker x:Name="AgePicker" Style="{StaticResource FieldPicker}" Title="Choisir" /></Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Sexe" FontSize="12" FontAttributes="Bold" />
+                                <Border Style="{StaticResource FieldBorder}" HeightRequest="50">
+                                    <HorizontalStackLayout RadioButtonGroup.GroupName="Sexe" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                        <RadioButton x:Name="HommeRadio" Content="H" TextColor="#172033" />
+                                        <RadioButton x:Name="FemmeRadio" Content="F" TextColor="#172033" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label Text="Photo" FontSize="12" FontAttributes="Bold" />
+                        <Grid ColumnDefinitions="76,*" ColumnSpacing="12">
+                            <Border HeightRequest="76" WidthRequest="76" BackgroundColor="#EEF3FA" Stroke="#DDE3ED" StrokeShape="RoundRectangle 14">
+                                <Grid><Label Text="PHOTO" TextColor="#64748B" FontSize="10" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /><Image x:Name="PhotoImage" Aspect="AspectFill" /></Grid>
+                            </Border>
+                            <Button Grid.Column="1" Text="Choisir une photo" Clicked="OnChoisirPhotoClicked"
+                                    BackgroundColor="#E8F0FF" TextColor="#245BC6" FontAttributes="Bold" CornerRadius="12" VerticalOptions="Center" HeightRequest="48" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                            <Button Text="Ajouter" Clicked="OnAjouterClicked" Style="{StaticResource ActionButton}" BackgroundColor="#4F46E5" />
+                            <Button Grid.Column="1" Text="Modifier" Clicked="OnModifierClicked" Style="{StaticResource ActionButton}" BackgroundColor="#111827" />
+                        </Grid>
+                        <Button Text="Supprimer l’étudiant sélectionné" Clicked="OnSupprimerClicked" Style="{StaticResource ActionButton}" BackgroundColor="#DC3545" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Liste -->
+                <Border x:Name="ListCard" Grid.Column="1" Padding="20" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 24"
+                        Shadow="0 8 24 #140F172A" MinimumHeightRequest="620">
+                    <Grid RowDefinitions="Auto,Auto,*">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label x:Name="CountLabel" Text="Étudiants (0)" FontSize="21" FontAttributes="Bold" />
+                                <Label Text="Cliquez sur une ligne pour la modifier" TextColor="#748096" FontSize="13" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" Padding="12,5" BackgroundColor="#ECFDF5" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                                <Label Text="LISTE ACTIVE" TextColor="#059669" FontSize="11" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,18,0,14">
+                            <Border Style="{StaticResource FieldBorder}" Padding="5,0">
+                                <DatePicker x:Name="ConvocationDatePicker" TextColor="#172033" BackgroundColor="Transparent" HeightRequest="46" />
+                            </Border>
+                            <Button Grid.Column="1" Text="✉  Convoquer par e-mail" Clicked="OnConvoquerClicked"
+                                    Style="{StaticResource ActionButton}" BackgroundColor="#059669" />
+                        </Grid>
+
+                        <CollectionView x:Name="EtudiantsView" Grid.Row="2" SelectionMode="Single" VerticalScrollBarVisibility="Never" SelectionChanged="OnEtudiantSelectionChanged">
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8" Margin="20,80">
+                                    <Label Text="👥" FontSize="44" HorizontalTextAlignment="Center" />
+                                    <Label Text="Aucun étudiant enregistré" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                    <Label Text="Utilisez le formulaire pour ajouter votre premier étudiant." TextColor="#8B95A7" FontSize="13" HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Etudiant">
+                                    <Border Margin="0,0,0,10" Padding="12" BackgroundColor="#F8FAFD" Stroke="#E1E7F0" StrokeShape="RoundRectangle 14">
+                                        <Grid ColumnDefinitions="Auto,52,*,Auto" ColumnSpacing="11">
+                                            <CheckBox IsChecked="{Binding EstSelectionne}" VerticalOptions="Center" Color="#2563EB" />
+                                            <Border Grid.Column="1" HeightRequest="50" WidthRequest="50" BackgroundColor="#E8F0FF" StrokeThickness="0" StrokeShape="RoundRectangle 13">
+                                                <Grid><Label Text="ET" TextColor="#4F46E5" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /><Image Source="{Binding Photo}" Aspect="AspectFill" /></Grid>
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="1">
+                                                <Label Text="{Binding Nom}" FontAttributes="Bold" FontSize="15" />
+                                                <Label Text="{Binding Prenom}" TextColor="#4E5B70" FontSize="13" />
+                                                <Label Text="{Binding Email}" TextColor="#7C879A" FontSize="11" LineBreakMode="TailTruncation" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Matricule, StringFormat='N° {0}'}" TextColor="#4F46E5" FontAttributes="Bold" HorizontalTextAlignment="End" />
+                                                <Label Text="{Binding Age, StringFormat='{0} ans'}" TextColor="#64748B" FontSize="12" HorizontalTextAlignment="End" />
+                                                <Label Text="{Binding Sexe}" TextColor="#64748B" FontSize="12" HorizontalTextAlignment="End" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>
